@@ -1,0 +1,37 @@
+#!/bin/bash
+############################################################
+# FastANI Test Run (5 Bacillus anthracis genomes)
+# Author: Ikram Ullah
+############################################################
+
+set -euo pipefail
+
+############################
+# WORKING DIRECTORY
+############################
+
+WORKDIR="/mnt/e/Bacillus_Anthracis_ANI"
+GENOMEDIR="${WORKDIR}/genomes"
+
+cd ${GENOMEDIR}
+
+############################
+# PREPARE GENOME LIST
+############################
+
+ls GCF_*.fna > genome_list.txt
+
+echo "Number of genomes:"
+wc -l genome_list.txt
+
+############################
+# RUN FASTANI (ALL vs ALL)
+############################
+
+fastANI \
+--ql genome_list.txt \
+--rl genome_list.txt \
+-o ANI_test5_output.txt \
+--matrix
+
+echo "FastANI test completed."
